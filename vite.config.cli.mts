@@ -22,7 +22,7 @@ export default defineConfig({
         },
         outDir: "bin",
         rollupOptions: {
-            external: ["child_process", "events", "fs", "path", "process"],
+            external: [/^node:/, "child_process", "events", "fs", "path", "process"],
             output: [
                 {
                     format: "cjs",
