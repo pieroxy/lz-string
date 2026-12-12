@@ -53,7 +53,7 @@ program
             },
         ) => {
             import(lib).then((lzString) => {
-                const isStdin = file !== process.stdin.fd;
+                const isStdin = file === process.stdin.fd;
                 const {
                     compress,
                     compressToBase64,
