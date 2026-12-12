@@ -8,7 +8,7 @@ import { accessSync, constants, existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { Option, program } from "commander";
 
-import { loadBinaryFile, saveBinaryFile } from "./node";
+import { saveBinaryFile } from "./node";
 import { convertFromUint8Array, convertToUint8Array } from "./Uint8Array";
 
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json")).toString());
@@ -98,7 +98,12 @@ program
                     }
                 }
 
-                const unprocessed = loadBinaryFile(file);
+                const bytes = readFileSync(file);
+                // In the CLI's binary format every Base64 character starts with a zero high byte.
+                const unprocessed =
+                    isDecompress && encoder === "base64" && bytes[0] !== 0
+                        ? bytes.toString("utf8").replace(/\s/g, "")
+                        : convertFromUint8Array(bytes);
 
                 if (unprocessed === undefined) {
                     if (!isQuiet) process.stderr.write(`Unable to read ${isStdin ? "from stdin" : file}\n`);
