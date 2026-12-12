@@ -13,6 +13,9 @@ import { convertFromUint8Array, convertToUint8Array } from "./Uint8Array";
 
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json")).toString());
 const encoders = ["base64", "custom", "encodeduri", "raw", "uint8array", "utf16"];
+// Accessing process.stdin or process.stdout can make pipes nonblocking for synchronous file operations.
+const stdinFd = 0;
+const stdoutFd = 1;
 
 program
     .version(pkg.version)
@@ -31,14 +34,14 @@ program
     .showHelpAfterError()
     .action(
         (
-            file = process.stdin.fd,
+            file: string | typeof stdinFd = stdinFd,
             {
                 custom: customDict,
                 decompress: isDecompress,
                 encoder,
                 legacy: isLegacy,
                 lib,
-                output = process.stdout.fd,
+                output = stdoutFd,
                 quiet: isQuiet,
                 validate: isValidate,
             }: {
@@ -53,7 +56,7 @@ program
             },
         ) => {
             import(lib).then((lzString) => {
-                const isStdin = file === process.stdin.fd;
+                const isStdin = file === stdinFd;
                 const {
                     compress,
                     compressToBase64,
