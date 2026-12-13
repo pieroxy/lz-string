@@ -6,6 +6,24 @@
 
 import { compress } from "../raw/compress";
 
+/**
+ * Compresses text and writes each raw code unit as a fixed-width group of symbols
+ * from the supplied alphabet. For example, hexadecimal uses four symbols per code unit.
+ *
+ * @param uncompressed - The text to compress.
+ * @param dict - An ordered alphabet of at least two distinct UTF-16 code units, with no duplicates.
+ * @returns The string for `decompressFromCustom`, or `""` for `null` input.
+ *
+ * @example
+ * ```ts
+ * import LZString from "lz-string";
+ *
+ * const hex = "0123456789ABCDEF";
+ * const packed = LZString.compressToCustom("Hi", hex);
+ * console.log(packed); // "0484B200"
+ * console.log(LZString.decompressFromCustom(packed, hex)); // "Hi"
+ * ```
+ */
 export function compressToCustom(uncompressed: string | null, dict: string): string {
     if (uncompressed == null) return "";
 

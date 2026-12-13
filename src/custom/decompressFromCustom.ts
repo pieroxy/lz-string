@@ -6,6 +6,25 @@
 
 import { decompress } from "../raw/decompress";
 
+/**
+ * Restores text encoded with `compressToCustom`. The order of the alphabet determines
+ * the numeric value of each symbol.
+ *
+ * @param compressed - The compressed string.
+ * @param dict - The same alphabet used during compression, in the same order.
+ * @returns The original text or `""` for `null` input. Returns `null` for an empty string,
+ * an alphabet shorter than two code units or an incomplete group of symbols.
+ * @throws If the stream starts with an invalid two-bit code.
+ *
+ * @example
+ * ```ts
+ * import LZString from "lz-string";
+ *
+ * const hex = "0123456789ABCDEF";
+ * console.log(LZString.decompressFromCustom("0484B200", hex)); // "Hi"
+ * console.log(LZString.decompressFromCustom("048", hex)); // null
+ * ```
+ */
 export function decompressFromCustom(compressed: string | null, dict: string): string | null {
     if (compressed == null) return "";
     if (compressed == "") return null;
