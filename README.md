@@ -46,6 +46,10 @@ Options:
   -h, --help                  display help for command
 ```
 
+`lz-string -d -e base64 input.txt -o output.bin` accepts both plain text from
+`compressToBase64` and binary files created by the CLI. Whitespace in Base64 text
+is ignored. Both forms produce the same binary output.
+
 ## Other languages
 
 This lib has numerous ports to other languages, for server side processing, mostly. Here they are:
