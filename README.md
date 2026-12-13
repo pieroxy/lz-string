@@ -78,3 +78,4 @@ This lib has numerous ports to other languages, for server side processing, most
 - **Dart:** [from skipness](https://github.com/skipness/lzstring-dart)
 - **Haxe:** [from markknol](https://github.com/markknol/hx-lzstring)
 - **Rust:** [from adumbidiot](https://github.com/adumbidiot/lz-str-rs)
+- **Rust for Node.js** [by asdat](https://github.com/asdat/lz-string) provides an optional Node-API addon with a JavaScript fallback.
